@@ -1,0 +1,50 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:tomatolive_live;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+    hikari:
+      maximum-pool-size: 24
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+app:
+  eval:
+    enabled: true
+  webhook:
+    secret: whsec_aiopen_r2_test
+    max-skew-seconds: 300
+  payment:
+    required-for-accept: true
+  location:
+    store-mode: memory
+    offline-threshold-seconds: 60
+  dispatch:
+    enabled: true
+    radius-km: 10.0
+    offer-timeout-seconds: 30
+    poll-interval-ms: 150
+    expiry-sweep-interval-ms: 1500
+    batch-size: 50
+  rate-limit:
+    enabled: true
+    requests-per-minute: 6000
+    location-requests-per-minute: 20000
+  seed:
+    enabled: true
+  cors:
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173

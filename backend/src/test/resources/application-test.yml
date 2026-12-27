@@ -1,0 +1,46 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:tomatolive;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+app:
+  jwt:
+    secret: test-jwt-secret-key-at-least-32-characters-long!
+    expiration-seconds: 3600
+  eval:
+    enabled: true
+  webhook:
+    secret: whsec_aiopen_r2_test
+    max-skew-seconds: 300
+  payment:
+    required-for-accept: true
+  location:
+    store-mode: memory
+    offline-threshold-seconds: 60
+  dispatch:
+    enabled: false
+    radius-km: 10.0
+    offer-timeout-seconds: 30
+    batching-enabled: true
+    batching-detour-km: 3.5
+    surge-enabled: true
+  rate-limit:
+    enabled: false
+  seed:
+    enabled: false
+  gemini:
+    api-key: ""
